@@ -24,12 +24,12 @@ def limpiar_pantalla():
 
 def imprimir_menu(secciones):
     limpiar_pantalla()
-    print('=' * (ancho := 78))
-    print('SISTEMA DE VISUALIZACIÓN DE DATOS'.center(ancho))
-    print('=' * ancho)
+    print('=' * (ANCHO := 78))
+    print('SISTEMA DE VISUALIZACIÓN DE DATOS'.center(ANCHO))
+    print('=' * ANCHO)
     for nombre, items in secciones:
         print(f'  {nombre}')
-        print('-' * ancho)
+        print('-' * ANCHO)
         for i in range(0, len(items), 2):
             izq = items[i]
             der = items[i + 1] if i + 1 < len(items) else None
@@ -37,9 +37,9 @@ def imprimir_menu(secciones):
             if der:
                 linea += f'  {der[0]:>2}. {der[1][:33]}'
             print(linea)
-        print('-' * ancho)
+        print('-' * ANCHO)
     print('    0. Salir')
-    print('=' * ancho)
+    print('=' * ANCHO)
 
 
 def construir_menu():
