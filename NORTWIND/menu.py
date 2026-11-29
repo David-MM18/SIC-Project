@@ -14,9 +14,7 @@ from indicadores import (
 from northwind import (
     cargar_datos, enriquecer_order_details, construir_df_full,
     op_top_ordenes, op_top_productos, op_top_beneficio, op_top_recaudado,
-    op_enriquecer, op_df_maestro, op_histogramas, op_boxplots, op_matriz,
-    op_ventas_mes, op_top_importe, op_importe_categoria, op_top_paises,
-    op_importe_empleado, op_precio_unidades, op_dias_semana, op_unidades_categoria
+    op_ventas_mes, op_importe_categoria, op_top_paises, op_unidades_categoria
 )
 
 
@@ -26,8 +24,7 @@ def limpiar_pantalla():
 
 def imprimir_menu(secciones):
     limpiar_pantalla()
-    ancho = 78
-    print('=' * ancho)
+    print('=' * (ancho := 78))
     print('SISTEMA DE VISUALIZACIÓN DE DATOS'.center(ancho))
     print('=' * ancho)
     for nombre, items in secciones:
@@ -58,25 +55,14 @@ def construir_menu():
             ('Importaciones USD', obtener_importaciones),
             ('Importaciones (% PIB)', importaciones_pbi),
         ]),
-        ('NORTHWIND - TOP 4 (Ventas)', [
+        ('NORTHWIND - VENTAS', [
             ('Top empleados con más órdenes', op_top_ordenes),
             ('Top 10 productos más vendidos', op_top_productos),
             ('Top 10 productos con beneficio', op_top_beneficio),
             ('Top empleados que más recaudaron', op_top_recaudado),
-        ]),
-        ('NORTHWIND - ANÁLISIS Y GRÁFICAS', [
-            ('Enriquecer OrderDetails', op_enriquecer),
-            ('Top 10 clientes por importe', op_df_maestro),
-            ('Histogramas', op_histogramas),
-            ('Box plots', op_boxplots),
-            ('Matriz de correlación', op_matriz),
             ('Ventas por mes', op_ventas_mes),
-            ('Top 10 productos por importe', op_top_importe),
             ('Importe por categoría', op_importe_categoria),
             ('Top 10 países: pedidos vs importe', op_top_paises),
-            ('Importe total por empleado', op_importe_empleado),
-            ('Precio vs unidades vendidas', op_precio_unidades),
-            ('Pedidos por día de la semana', op_dias_semana),
             ('Unidades vendidas por categoría', op_unidades_categoria),
         ]),
     ]
@@ -98,7 +84,7 @@ def main():
     od = enriquecer_order_details(dfs)
     df_full = construir_df_full(dfs, od)
     
-    ctx = {'dfs': dfs, 'od': od, 'df_full': df_full}
+    ctx = {'dfs': dfs, 'df_full': df_full}
 
     secciones = construir_menu()
     opciones = {clave: (titulo, funcion) for _, items in secciones for clave, titulo, funcion in items}

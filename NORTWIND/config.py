@@ -4,7 +4,6 @@ matplotlib.use('TkAgg')
 
 import os
 import sys
-import matplotlib.pyplot as plt
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(BASE, 'datos')

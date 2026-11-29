@@ -2,16 +2,13 @@ import os
 import pandas as pd
 from config import DATOS
 
+
 def cargar_datos():
     def leer(nombre):
         return pd.read_csv(os.path.join(DATOS, nombre), sep=';')
 
     employees = leer('Employees.csv')
     employees['Empleado'] = employees['FirstName'] + ' ' + employees['LastName']
-
-    rewards = leer('Rewards.csv')
-    rewards = rewards.dropna(subset=['EmployeeID']).copy()
-    rewards['EmployeeID'] = rewards['EmployeeID'].astype(int)
 
     dfs = {
         'orders': leer('Orders.csv'),
@@ -21,7 +18,6 @@ def cargar_datos():
         'categories': leer('Categories.csv'),
         'customers': leer('Customers.csv'),
         'shippers': leer('Shippers.csv'),
-        'rewards': rewards,
     }
     dfs['orders']['OrderDate'] = pd.to_datetime(dfs['orders']['OrderDate'], errors='coerce')
     return dfs
