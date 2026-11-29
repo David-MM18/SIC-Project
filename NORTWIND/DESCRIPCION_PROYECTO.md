@@ -2,7 +2,7 @@
 - **Sheet Flow**
 
 ## Descripción Del Proyecto
-Sheet Flow es una solución web integral diseñada para digitalizar, optimizar y automatizar el flujo de trabajo en el servicio de corte a medida de puertas de madera e instalación de cerraduras en Ferretería EPA (implementado como prueba piloto en la sede de Lechería). 
+Sheet Flow es una solución web integral diseñada para digitalizar, optimizar y automatizar el flujo de trabajo en el servicio de corte a medida de puertas de madera e instalación de cerraduras en Ferreterías/carpinterías. 
 
 El sistema moderniza la operativa mediante una interfaz intuitiva basada en un calendario interactivo, formularios digitales dinámicos para la captura precisa de especificaciones y la generación automatizada de comandas en formato PDF para su validación, firma e impresión instantánea.
 
