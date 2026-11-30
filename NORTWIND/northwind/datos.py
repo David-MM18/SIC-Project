@@ -39,3 +39,25 @@ def construir_df_full(dfs, od):
     
     df_full['EmployeeName'] = df_full['FirstName'] + ' ' + df_full['LastName']
     return df_full
+
+
+def filtrar_ctx(ctx, inicio, fin):
+    """Copia de ctx acotada a [inicio, fin]. None si el rango no tiene datos.
+
+    order_details no tiene fecha: se acorta por los OrderID dentro del rango.
+    """
+    inicio, fin = pd.Timestamp(inicio), pd.Timestamp(fin)
+    dfs = ctx['dfs']
+
+    orders = dfs['orders'].loc[dfs['orders']['OrderDate'].between(inicio, fin)]
+    if orders.empty:
+        return None
+
+    od = dfs['order_details'].loc[dfs['order_details']['OrderID'].isin(orders['OrderID'])]
+    df_full = ctx['df_full'].loc[ctx['df_full']['OrderDate'].between(inicio, fin)]
+    if df_full.empty:
+        return None
+
+    # Copias: el ctx original debe seguir íntegro para el histórico total
+    return {**ctx, 'dfs': {**dfs, 'orders': orders, 'order_details': od},
+            'df_full': df_full}

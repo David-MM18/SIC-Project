@@ -1,11 +1,39 @@
 import os
 import matplotlib
 import requests
+from datetime import date
 
 matplotlib.use('TkAgg') #soporte para mostrar gráficos en ventanas separadas en linux
 
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
+
+
+def pedir_rango_fechas():
+    """Pide histórico total o un rango de fechas (día mes año).
+
+    Devuelve ('historico', None), ('rango', (inicio, fin)) o ('error', motivo).
+    """
+    try:
+        opcion = input('¿Qué rango quieres mostrar? [1] Histórico total  [2] Rango de fechas: ').strip()
+        if opcion == '1':
+            return 'historico', None
+        if opcion != '2':
+            return 'error', 'opción no válida'
+
+        fechas = []
+        for etiqueta in ('Inicio', 'Fin'):
+            partes = input(f'  {etiqueta} (día mes año): ').split()
+            if len(partes) != 3:
+                return 'error', 'fecha no válida'
+            dia, mes, anio = (int(p) for p in partes)  # ValueError si no es número
+            fechas.append(date(anio, mes, dia))         # ValueError si el día no existe
+        inicio, fin = fechas
+        if inicio > fin:
+            return 'error', 'el inicio es posterior al fin'
+        return 'rango', (inicio, fin)
+    except (ValueError, EOFError, KeyboardInterrupt):
+        return 'error', 'entrada no válida'
 
 
 def formato_miles(ax, eje="y"):
