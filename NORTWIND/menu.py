@@ -1,5 +1,5 @@
 import os
-from utils import mostrar_grafico
+from utils import mostrar_grafico, pedir_rango_fechas
 from subprocess import run
 
 # 1. Importamos tus indicadores económicos
@@ -12,10 +12,13 @@ from indicadores import (
 
 # 2. Importamos Northwind
 from northwind import (
-    cargar_datos, enriquecer_order_details, construir_df_full,
+    cargar_datos, enriquecer_order_details, construir_df_full, filtrar_ctx,
     op_top_ordenes, op_top_productos, op_top_beneficio, op_top_recaudado,
     op_ventas_mes, op_importe_categoria, op_top_paises, op_unidades_categoria
 )
+
+# Gráficas que se piden siempre con el histórico completo (sin filtro de fechas)
+SIN_RANGO_FECHAS = {'op_top_paises'}
 
 
 def limpiar_pantalla():
@@ -78,6 +81,13 @@ def construir_menu():
     return numerado
 
 
+def abortar(motivo):
+    """Avisa del problema, limpia la consola y vuelve al menú principal."""
+    print(f'\n  ⚠ No se pudo concretar la operación: {motivo}')
+    input('  Presiona ENTER para volver al menú...')
+    limpiar_pantalla()
+
+
 def main():
     print('Cargando datos de Northwind...')
     dfs = cargar_datos()
@@ -103,12 +113,29 @@ def main():
                 continue
 
             titulo, funcion = opciones[opcion]
-            
-            print(f'\n  Abriendo "{titulo}"... (Presiona ESC en la ventana para volver)')
-            
+
+            ctx_usar, rango = ctx, None
             # Si la función empieza con "op_", es de Northwind y necesita el contexto (ctx)
+            if funcion.__name__.startswith('op_') and funcion.__name__ not in SIN_RANGO_FECHAS:
+                tipo, valor = pedir_rango_fechas()
+                if tipo == 'error':
+                    abortar(valor)
+                    continue
+                if tipo == 'rango':
+                    inicio, fin = valor # type: ignore
+                    ctx_usar = filtrar_ctx(ctx, inicio, fin)
+                    if ctx_usar is None:
+                        abortar('el rango no contiene datos')
+                        continue
+                    rango = f'{inicio:%d-%m-%Y} --> {fin:%d-%m-%Y}'
+
+            print(f'\n  Abriendo "{titulo}"... (Presiona ESC en la ventana para volver)')
+
             if funcion.__name__.startswith('op_'):
-                fig = funcion(ctx)
+                fig = funcion(ctx_usar)
+                if rango:
+                    ejes = fig.axes[0]
+                    ejes.set_title(f'{ejes.get_title()}   {rango}')
                 mostrar_grafico(fig, titulo=titulo)
             else:
                 # Si es de economía, ella misma se encarga de mostrar su gráfico
