@@ -14,7 +14,9 @@ from indicadores import (
 from northwind import (
     cargar_datos, enriquecer_order_details, construir_df_full, filtrar_ctx,
     op_top_ordenes, op_top_productos, op_top_beneficio, op_top_recaudado,
-    op_ventas_mes, op_importe_categoria, op_top_paises, op_unidades_categoria
+    op_ventas_mes, op_importe_categoria, op_top_paises, op_unidades_categoria,
+    op_segmentacion_clientes, op_perfil_ciudades_categorias, op_retencion_clientes,
+    op_correlacion_empleados, op_especializacion_empleados,
 )
 
 # Gráficas que se piden siempre con el histórico completo (sin filtro de fechas)
@@ -67,6 +69,15 @@ def construir_menu():
             ('Importe por categoría', op_importe_categoria),
             ('Top 10 países: pedidos vs importe', op_top_paises),
             ('Unidades vendidas por categoría', op_unidades_categoria),
+        ]),
+        ('NORTHWIND - CLIENTES Y MERCADO', [
+            ('Segmentación de clientes', op_segmentacion_clientes),
+            ('Top 10 ciudades por categoría', op_perfil_ciudades_categorias),
+            ('Retención y recompra clientes', op_retencion_clientes),
+        ]),
+        ('NORTHWIND - EMPLEADOS', [
+            ('Correlación empleados (% u/% $)', op_correlacion_empleados),
+            ('Especialización empleados cat.', op_especializacion_empleados),
         ]),
     ]
 
